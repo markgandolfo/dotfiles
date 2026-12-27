@@ -20,4 +20,12 @@ require("lazy").setup({
     { import = "plugins" },
   },
   checker = { enabled = true },
+  performance = {
+    rtp = {
+      -- Debian/Ubuntu packages put nvim's bundled treesitter parsers here;
+      -- lazy's rtp reset drops it, breaking vimdoc/lua/etc parsers.
+      paths = vim.fn.isdirectory("/usr/lib/x86_64-linux-gnu/nvim") == 1
+        and { "/usr/lib/x86_64-linux-gnu/nvim" } or {},
+    },
+  },
 })

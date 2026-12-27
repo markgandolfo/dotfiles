@@ -10,15 +10,17 @@ return {
       pyright = {},
       rust_analyzer = {},
       ts_ls = {},
-      ruby_lsp = {},
-      rubocop = {},
       lua_ls = {}
     }
 
     local ensure_installed = vim.tbl_keys(servers or {})
 
     require("mason").setup()
-    require("mason-lspconfig").setup({ ensure_installed = ensure_installed })
+    require("mason-lspconfig").setup({
+      ensure_installed = ensure_installed,
+      -- these stay installed in mason but are never started
+      automatic_enable = { exclude = { "ruby_lsp", "rubocop" } },
+    })
 
     -- LSP settings
     vim.api.nvim_create_autocmd("LspAttach", {

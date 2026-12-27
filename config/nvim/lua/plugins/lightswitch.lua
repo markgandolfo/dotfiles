@@ -1,7 +1,6 @@
 
 return {
-  dir = '~/src/lua/lightswitch.nvim',
-  -- 'markgandolfo/lightswitch.nvim',
+  'markgandolfo/lightswitch.nvim',
   dependencies = { 'MunifTanjim/nui.nvim' },
   config = function()
     require('lightswitch').setup {
